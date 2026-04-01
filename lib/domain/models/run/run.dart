@@ -24,4 +24,17 @@ class Run {
     final seconds = duration % 60;
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
+
+  factory Run.fromMap(Map<String, dynamic> map) {
+    return Run(
+      id: map['id'],
+      description: map['description'],
+      duration: map['duration'],
+      distance: map['distance'],
+      calories: map['calories'],
+      heartRate: map['heart_rate'],
+      type: map['type'],
+      createdAt: DateTime.parse(map['created_at']),
+    );
+  }
 }
